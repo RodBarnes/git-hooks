@@ -2,9 +2,9 @@
 Other code repos can symlink to a hook in this library.
 
 ## pre-commit
-Updates the `VERSION` variable in any staged script file that contains a `VERSION="YYYYMMDD"` line to the current date (`YYYYMMDD`) at commit time.  Used by ts-tools, fs-tools, docker-tools and tools.
+A Git pre-commit hook automatically updates the `VERSION` variable in any staged script file to the current date (`YYYYMMDD`) at commit time.  The hook is kept in the `git-hooks` repository and shared with other repos.
 
-Install, from the top of the repo using it:
+After a fresh clone, link it manually (requires `git-hooks` cloned to `~/src/mine/git-hooks`):
 ```bash
 ln -s ~/src/mine/git-hooks/pre-commit .git/hooks/pre-commit
 ```
