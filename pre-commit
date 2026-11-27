@@ -10,9 +10,8 @@
 today=$(date +%Y%m%d%H%M%S)
 
 while IFS= read -r file; do
-  if [[ -f "$file" ]] && grep -q '^VERSION="[0-9]\{14\}"' "$file"; then
-    sed -i "s/^VERSION=\"[0-9]\{14\}\"/VERSION=\"$today\"/" "$file"
+  if [[ -f "$file" ]] && grep -Eq '^VERSION ?= ?"[0-9]{14}"' "$file"; then
+    sed -Ei "s/^(VERSION ?= ?)\"[0-9]{14}\"/\1\"$today\"/" "$file"
     git add "$file"
   fi
 done < <(git diff --cached --name-only)
-
