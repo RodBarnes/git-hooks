@@ -2,16 +2,16 @@
 
 # Git pre-commit hook
 # Automatically updates VERSION in any staged script file
-# that contains a VERSION="YYYYMMDD" line.
+# that contains a VERSION="YYYYMMDDHHMMSS" line.
 #
 # Install, from the top of the repo using it:
 #   ln -s ~/src/mine/git-hooks/pre-commit .git/hooks/pre-commit
 
-today=$(date +%Y%m%d)
+today=$(date +%Y%m%d%H%M%S)
 
 while IFS= read -r file; do
-  if [[ -f "$file" ]] && grep -q '^VERSION="[0-9]\{8\}"' "$file"; then
-    sed -i "s/^VERSION=\"[0-9]\{8\}\"/VERSION=\"$today\"/" "$file"
+  if [[ -f "$file" ]] && grep -q '^VERSION="[0-9]\{14\}"' "$file"; then
+    sed -i "s/^VERSION=\"[0-9]\{14\}\"/VERSION=\"$today\"/" "$file"
     git add "$file"
   fi
 done < <(git diff --cached --name-only)

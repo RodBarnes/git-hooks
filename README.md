@@ -2,7 +2,7 @@
 Other code repos can symlink to a hook in this library.
 
 ## pre-commit
-A Git pre-commit hook automatically updates the `VERSION` variable in any staged script file to the current date (`YYYYMMDD`) at commit time.  The hook is kept in the `git-hooks` repository and shared with other repos.
+A Git pre-commit hook automatically updates the `VERSION` variable in any staged script file to the current date and time (`YYYYMMDDHHMMSS`) at commit time.  The hook is kept in the `git-hooks` repository and shared with other repos.
 
 After a fresh clone, link it manually (requires `git-hooks` cloned to `~/src/mine/git-hooks`):
 ```bash
