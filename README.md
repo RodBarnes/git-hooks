@@ -2,11 +2,11 @@
 Other code repos can symlink to a hook in this library.
 
 ## pre-commit
-A Git pre-commit hook automatically updates the `VERSION` variable, or a prefixed one such as `COMMON_DISPLAY_VERSION` (leading spaces allowed), in any staged script file to the current date and time (`YYYYMMDDHHMMSS`) at commit time.  The hook is kept in the `git-hooks` repository and shared with other repos.
+Updates the version in each staged file that contains a line such as `VERSION="20260101120000"`, setting it to the current date and time (`YYYYMMDDHHMMSS`) at commit time and staging the result.  A prefixed name such as `COMMON_DISPLAY_VERSION`, leading spaces, and a single space on either side of the `=` are all accepted.  The value must be 14 digits in double quotes; any other line is left as is.
 
-After a fresh clone, link it manually (requires `git-hooks` cloned to `~/src/mine/git-hooks`):
+To use it in another repository, clone this repository, then run this from the top of the other one, replacing `/path/to/git-hooks` with the absolute path of the clone:
 ```bash
-ln -s ~/src/mine/git-hooks/pre-commit .git/hooks/pre-commit
+ln -s /path/to/git-hooks/pre-commit .git/hooks/pre-commit
 ```
 
-The hook must stay executable in this repo: git checks the permissions of the file the symlink points to.
+Git does not copy hooks when a repository is cloned, so the link is needed in each clone.  `pre-commit` must stay executable: git checks the permissions of the file the symlink points to.
